@@ -167,7 +167,7 @@ only ever shows verified content, so the threshold favours precision.
 
 ## Team
 
-Built at Datathon FME 2026 by Subils, Alex, Dídac and David.
+Built at Datathon FME 2026 by [Subils](https://github.com/subils), [Alex](https://github.com/AlexMT-dev), Dídac and [David](https://github.com/lazdev72).
 
 ## Credits and licenses
 
