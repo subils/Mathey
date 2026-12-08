@@ -6,7 +6,7 @@
 
 <p align="center">
   A math mentor that never gives you the answer.<br>
-  <sub>Datathon FME 2026 · Qualcomm challenge "Math on the Edge" · runs offline on an Arduino UNO Q</sub>
+  <sub>Datathon FME 2026 · Qualcomm challenge "Math on the Edge" · runs offline on an Arduino UNO Q · MIT</sub>
 </p>
 
 <p align="center">
@@ -176,4 +176,4 @@ Built at Datathon FME 2026 by [Subils](https://github.com/subils), [Alex](https:
 - **llama.cpp** (MIT), **Qwen3.5 0.8B** (Qwen team; GGUF by bartowski),
   **bge-small-en-v1.5** (BAAI; GGUF by CompendiumLabs), **RapidOCR** (Apache 2.0).
 - Organizers' starter kit: [mpous/datathon-UPC-maths-qualcomm-arduino-unoq](https://github.com/mpous/datathon-UPC-maths-qualcomm-arduino-unoq).
-- Our code: no license yet (the team is choosing one).
+- Our code: [MIT](LICENSE). It does not cover M3Kang, which is not in this repository.
