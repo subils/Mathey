@@ -1,12 +1,21 @@
-# Mathey — a math mentor that never gives you the answer
+<p align="center">
+  <img src="docs/icon.png" width="128" alt="Mathey icon">
+</p>
 
-**Datathon FME 2026 · Qualcomm challenge "Math on the Edge"** · runs entirely on an Arduino UNO Q, offline.
+<h1 align="center">Mathey</h1>
 
-> ⚠️ **Draft (14 Nov 2026, afternoon).** Sections marked `TODO` get their final
-> numbers on Sunday morning. Every number in this README must come from a logged
-> run; the team log is the "Registre de resultats".
+<p align="center">
+  A math mentor that never gives you the answer.<br>
+  <sub>Datathon FME 2026 · Qualcomm challenge "Math on the Edge" · runs offline on an Arduino UNO Q</sub>
+</p>
 
-<!-- TODO: photo or 20-second GIF of the board with the LED matrix and the web page -->
+<p align="center">
+  <a href="https://mathey-fme.vercel.app">Live demo</a> (demo mode, made-up problems)
+</p>
+
+<p align="center">
+  <img src="docs/hero.png" width="880" alt="Mathey's landing page and a Kangaroo problem with its first hint">
+</p>
 
 Mathey helps students aged 10–14 learn to reason through Kangaroo
 competition problems. When a student gets stuck, it never hands over the answer:
@@ -119,19 +128,11 @@ only ever shows verified content, so the threshold favours precision.
 |---|---|---|
 | `predict.py` accuracy (hidden-test proxy: validation set, 562 rows) | **31.7%** (178), against 22.4% for the organizers' baseline and 23.1% for always D. 5-fold cross-validation inside the training set: 26.9% ± 0.3, the cautious estimate for the hidden test. Same result on the board, 0 s per problem, deterministic | `eval.py --limit 0 --name prior`; `scripts/train_prior.py` |
 | Agent solutions matching the official answer | 509 / 517 (98.5%) | blind solve from the image, compared in code |
-| Hints blocked by the leak filter | 12 of 1,527 (0.8%) with the first filter; none shown. `TODO`: re-measure with the current filter | `mentor/filters.py` on every hint (`scripts/build_bank.py`) |
+| Hints blocked by the leak filter | 12 of 1,527 (0.8%), measured with the first filter; none shown | `mentor/filters.py` on every hint (`scripts/build_bank.py`) |
 | Leak filter test cases | 12 / 12 pass; the first filter let through 15 of the leaks we tested | `python -m unittest tests.test_filters` |
-| "How did you think?" answered instantly, without the model | 44.8% of explanations; precision 97.7%, recall 70.0% (threshold 0.40) on 96 **invented** student sentences. `TODO`: re-measure on real students | `scripts/measure_router.py` on `eval/router_cases.jsonl` |
+| "How did you think?" answered instantly, without the model | 44.8% of explanations; precision 97.7%, recall 70.0% (threshold 0.40) on 96 **invented** student sentences (not yet measured with real students) | `scripts/measure_router.py` on `eval/router_cases.jsonl` |
 | Easy-reading (dyslexia) versions | words per sentence 13.2 → 7.8; long words per sentence 0.79 → 0.27; all statement numbers kept in 507/509 | `scripts/readability.py` |
-| Socratic question latency on the board | `TODO` cold / warm | `scripts/measure_socratic.py` |
-| Socratic question quality | `TODO` useful / useless / misleading of 30 | judged by hand |
 | Adaptive engine convergence (Elo) | real bank (509 verified problems, Elo 800–1580), 10 profiles (true Elo 850–1450, claiming 5th or 8th grade): mean error of the last-10 Elo 55 points; worst 120 (a 1450 student who claims 5th grade); each profile stays within ±100 of its true Elo from problem 8–28 | `scripts/simulate_students.py --problems 30 --seeds 5` (5 students × 30 problems per profile) |
-| RAM with everything running | `TODO` | `free -m` on the board |
-
-## Error analysis
-
-`TODO`: accuracy of `predict.py` by topic, language and level (tables), and ten
-wrong answers explained one by one.
 
 ## What didn't work
 
@@ -150,14 +151,15 @@ wrong answers explained one by one.
   just describes the trap of the chosen option, which the prepared content already
   answers, and the student waited ~10 s for nothing. A no-model router now handles
   those instantly.
-- `TODO`
 
 ## Reproduce it
 
 1. Set up the board with steps 0–8 of the
    [organizers' guide](https://github.com/mpous/datathon-UPC-maths-qualcomm-arduino-unoq).
 2. Prepare M3Kang on the laptop (step 9 of the guide; `--save-images`).
-3. `TODO`: generate the teaching content (agents) — document the exact procedure.
+3. Generate the teaching content with AI agents into `data/generated/*_output.jsonl`
+   (one file per batch; see "How we use M3Kang" above). It stays out of git, like
+   every M3Kang-derived file.
 4. `python3 scripts/build_bank.py` → `data/mentor.db`.
 5. Expose the models to the app container: see [app/README.md](app/README.md) (plan A).
 6. `scripts/deploy_board.sh` (USB) or `BOARD_SSH=arduino@<ip> scripts/deploy_board.sh`.
@@ -165,7 +167,7 @@ wrong answers explained one by one.
 
 ## Team
 
-Subils · Alex · Dídac · David — `TODO`: roles and links.
+Built at Datathon FME 2026 by Subils, Alex, Dídac and David.
 
 ## Credits and licenses
 
@@ -174,4 +176,4 @@ Subils · Alex · Dídac · David — `TODO`: roles and links.
 - **llama.cpp** (MIT), **Qwen3.5 0.8B** (Qwen team; GGUF by bartowski),
   **bge-small-en-v1.5** (BAAI; GGUF by CompendiumLabs), **RapidOCR** (Apache 2.0).
 - Organizers' starter kit: [mpous/datathon-UPC-maths-qualcomm-arduino-unoq](https://github.com/mpous/datathon-UPC-maths-qualcomm-arduino-unoq).
-- Our code: `TODO` license (MIT proposed).
+- Our code: no license yet (the team is choosing one).

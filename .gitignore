@@ -35,3 +35,6 @@ app/assets/
 # Sistema
 .DS_Store
 *.png
+# Imatges pròpies del README (no són de M3Kang)
+!docs/icon.png
+!docs/hero.png
